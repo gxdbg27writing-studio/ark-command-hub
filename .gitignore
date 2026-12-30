@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
+tests/__screenshots__/

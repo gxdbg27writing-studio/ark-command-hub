@@ -1,0 +1,29 @@
+{
+  "name": "ark-command-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ARK 方舟：生存进化 作弊指令终端 — 纯前端离线可用的指令 / 物品 / 生物速查工具",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:ui": "python tests/run_ui.py",
+    "verify": "vue-tsc --noEmit && vitest run && vite build && python tests/run_ui.py"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.1.0",
+    "vitest": "^3.0.5",
+    "vue-tsc": "^2.2.8"
+  }
+}
