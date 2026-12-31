@@ -17,7 +17,7 @@ import { cmdDraft, comboDraft, commandText, creatureDraft, itemDraft, shortText 
 
 describe("内嵌数据完整性", () => {
   it("核心统计数量与旧版交付一致", () => {
-    expect(stats).toEqual({ commands: 170, items: 2213, creatures: 207, combos: 16 });
+    expect(stats).toEqual({ commands: 181, items: 2213, creatures: 207, combos: 16 });
   });
 
   it("指令：id 唯一、名称/代码/说明齐全、分类计数合计等于总数", () => {
@@ -29,9 +29,9 @@ describe("内嵌数据完整性", () => {
       expect(c.search).toContain(c.name.toLowerCase());
     }
     const sum = Object.values(cmdCountByCat).reduce((a, b) => a + b, 0);
-    expect(sum).toBe(170);
-    expect(cmdCountByCat.player).toBe(23);
-    expect(cmdCountByCat.dino).toBe(45);
+    expect(sum).toBe(181);
+    expect(cmdCountByCat.player).toBe(26);
+    expect(cmdCountByCat.dino).toBe(48);
   });
 
   it("指令：不存在重复补前缀问题，enablecheats 是唯一独立控制台指令", () => {
@@ -116,10 +116,10 @@ describe("搜索与排序", () => {
   it("filterCommands：中文名 / 英文代码 / 分类 / 只看收藏", () => {
     const god = filterCommands("无敌", "all", false, new Set(), "cmd");
     expect(god.length).toBeGreaterThan(0);
-    expect(god.length).toBeLessThan(170);
+    expect(god.length).toBeLessThan(commands.length);
     expect(god.some((c) => c.code === "god")).toBe(true);
-    expect(filterCommands("", "player", false, new Set(), "cmd")).toHaveLength(23);
-    expect(filterCommands("", "dino", false, new Set(), "cmd")).toHaveLength(45);
+    expect(filterCommands("", "player", false, new Set(), "cmd")).toHaveLength(26);
+    expect(filterCommands("", "dino", false, new Set(), "cmd")).toHaveLength(48);
     expect(filterCommands("god", "all", false, new Set(), "cmd").every((c) => c.search.includes("god"))).toBe(true);
     const fav = new Set(["cmd:c0"]);
     const onlyFav = filterCommands("", "all", true, fav, "cmd");

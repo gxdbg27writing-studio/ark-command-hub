@@ -92,6 +92,9 @@ function reset(): void {
           <h3 class="ic-name">{{ it.alias || it.name }}</h3>
           <div class="ic-en">{{ it.name }}</div>
           <code class="code ic-code">{{ it.cmd }}</code>
+          <RouterLink class="ic-tune" :to="{ path: '/generator', query: { tab: 'spawn', iid: it.id } }">
+            <AppIcon name="terminal" :size="12" /> 调数量 / 品质
+          </RouterLink>
         </article>
       </div>
 
@@ -122,8 +125,9 @@ function reset(): void {
 .link-btn { border: none; background: transparent; color: var(--amber); cursor: pointer; font: inherit; padding: 0; }
 .link-btn:hover { text-decoration: underline; }
 
-.item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; }
-.item-card { min-width: 0; padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 5px; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
+.item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; align-items: stretch; }
+.item-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 12px) / 2); max-width: 100%; }
+.item-card { min-width: 0; padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 5px; height: 100%; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
 .item-card:hover { border-color: rgba(255, 138, 92, 0.42); transform: translateY(-2px); box-shadow: 0 16px 36px -24px rgba(255, 138, 92, 0.6); }
 .item-card::before { border-top-color: #ff8a5c; border-left-color: #ff8a5c; opacity: 0.5; }
 .item-card::after { border-bottom-color: #ff8a5c; border-right-color: #ff8a5c; opacity: 0.5; }
@@ -132,6 +136,12 @@ function reset(): void {
 .ic-name { margin: 0; font-size: 16px; letter-spacing: 0.3px; line-height: 1.4; }
 .ic-en { color: var(--dim); font-size: 12px; font-family: var(--mono); line-height: 1.4; }
 .ic-code { margin-top: 4px; font-size: 12px; color: #ffc79f; background: rgba(255, 138, 92, 0.07); border-color: rgba(255, 138, 92, 0.16); }
+.ic-tune { margin-top: auto; padding-top: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--cyan); align-self: flex-start; }
+.ic-tune:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .item-grid { grid-template-columns: minmax(0, 1fr); }
+  .item-card:last-child:nth-child(odd) { width: 100%; }
+}
 .load-more { display: flex; justify-content: center; margin: 22px 0 6px; }
 .list-end { text-align: center; color: var(--dim); font-size: 12px; margin: 20px 0 4px; }
 </style>

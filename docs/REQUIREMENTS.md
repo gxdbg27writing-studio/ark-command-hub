@@ -129,3 +129,47 @@
 - 在线数据更新、云同步、账号系统、后端接口。
 - 自动注入游戏、模拟按键或任何绕过游戏反作弊的功能（本工具只负责速查与复制）。
 - 全自动翻译新增指令；新增或修正数据需手工编辑 `src/data/ark-data.json`。
+
+---
+
+# v1.1.0 增补需求（2026-12-31）
+
+## 9. 需求清单
+
+| # | 需求 | 实现 |
+| --- | --- | --- |
+| 1 | 仓库设置：`main` 发布、`dev` 默认开发、非管理员不得合并；管理员日常先进 `dev`，确认发布后才进 `main` | 默认分支 `dev`；`main`/`dev` 均应用 ruleset `30966199`（PR + 1 批准 + Code Owner、线性历史，仅管理员绕过）；协作者仅 Read；`docs/BRANCHING.md`、`CODEOWNERS`、PR 模板 |
+| 2 | 加入更新系统，从 git 远端获取最新发布版 | `/src/utils/update.ts` 请求 GitHub Releases API（6s 超时、6h 缓存、404/断网降级、纯文本说明、资产下载与发布页链接）；`UpdateModal.vue` 侧栏与移动顶栏版本按钮 |
+| 3 | 以 ARK 为元素设计 Logo 作为网站 Logo | 原创 `ArkLogo.vue`（方舟六边环 + A 方尖碑 + 水晶 + 信号点）；`public/logo.svg`、`favicon.svg`、`site.webmanifest`、192/512 PNG，页面内联 favicon |
+| 4 | 以 GitHub 作为服务器发布网站 | `.github/workflows/deploy-pages.yml`：`main` push/手动触发，构建 `dist/` 并部署 GitHub Pages；目标地址 `https://gxdbg27writing-studio.github.io/ark-command-hub/` |
+| 5 | UI 合理化：并排 UI 等高（除非 X 轴居中）；相连 UI 有间隔 | 模块/统计/分类/连招/指令/物品/生物/成品/指南预设/更新弹窗并排等高；网格 gap ≥8/10px；奇数尾项跨列居中；顶栏与工具栏垂直居中；移动端导航防溢出 |
+| 6 | 展示公开免费免责说明，仅供个人学习和参考 | 首页可关闭提示条 + 全局页脚 + `/about` 关于页 + `DISCLAIMER.md` + README |
+| 7 | 补充完善指令：联网收集、或按已有指令属性生成可生效指令 | 对照 ARK Wiki/Dododex/ARK Unity/Host Havoc 等补充去重新增 11 条（总 181）；`docs/COMMANDS-SOURCES.md` 记录来源；卡片提供示例与跳转指令助手 |
+| 8 | 新手教程：如何开启单人游戏、设置主机各属性值等 | `/guide` 新手教程：5 步开局、Host Settings 12 项、三套预设参数、控制台权限、存档备份、FAQ |
+| 9 | 性能调整教程：调整分辨率、画质等 | `/guide` 性能优化：`stat fps`、ASE/ASA 差异、15 项画质设置表、三档配置、启动项、非作弊性能命令、系统优化与回滚 |
+| 10 | 指令部分考虑无指令基础玩家，额外提供可参考、可复制的指令 | `/generator` 新手成品 42 条（完整可复制、逐段解释、步骤、关闭/恢复、风险）；场景向导 6 套整套复制；指令装配、物品/生物调参；指令库/物品库/生物库引导入口 |
+
+## 10. 新增页面与路由
+
+| 路由 | 页面 | 说明 |
+| --- | --- | --- |
+| `/generator` | 指令助手 | 标签：新手成品 / 场景向导 / 指令装配 / 物品·生物调参；支持 `?tab=&q=&code=&cid=&iid=` |
+| `/guide` | 指南 | 标签：新手教程 / 性能优化 |
+| `/about` | 关于 | 完整免责声明、数据来源、版本与发布入口 |
+
+## 11. v1.1.0 验收标准
+
+- [x] `npm run typecheck` 通过。
+- [x] `npm test` 通过：3 个文件 36 条（含更新系统、成品指令完整性、补充指令去重与总数 181）。
+- [x] `npm run build` 成功：`dist/index.html` 559.34 kB（gzip 170.10 kB）。
+- [x] `npm run test:ui` 通过：7 组 190/190（A 30、B 21、C 26、D 9、E 38、布局审计 43、移动端 23），控制台报错 0。
+- [x] 布局审计：同行等高、间距、垂直居中、奇数尾项居中、无横向溢出全部通过。
+- [x] 桌面 1440×900 与移动端截图目检通过。
+- [x] README、CHANGELOG、REQUIREMENTS、PLAN、BRANCHING、DEPLOYMENT、COMMANDS-SOURCES、DISCLAIMER 已更新。
+- [x] CI/Pages 工作流已入库；Pages 开启、`main` 发布、打 tag 与 GitHub Release 需用户确认后执行（见 `docs/DEPLOYMENT.md`）。
+
+## 12. 不在 v1.1.0 范围内
+
+- 云端同步收藏 / 账号系统 / 后端服务。
+- 自动下载并替换本地单文件（更新系统只做检查、展示、提供下载链接与发布页入口，由用户确认后手动替换）。
+- 非管理员协作写入权限（仍仅管理员可合并）。

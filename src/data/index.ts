@@ -1,4 +1,5 @@
 import raw from "@/data/ark-data.json";
+import { supplementalCommands } from "@/data/supplemental-commands";
 import type {
   AttrEntry,
   CatMeta,
@@ -90,7 +91,7 @@ export const ITEM_CAT_ORDER: string[] = [
   "Chibi Pets",
 ];
 
-export const commands: CommandEntry[] = rawCmds.map((c, i) => {
+const baseCommands: CommandEntry[] = rawCmds.map((c, i) => {
   const cat = c[0] as CmdCat;
   const name = c[1] ?? "";
   const code = c[2] ?? "";
@@ -106,6 +107,26 @@ export const commands: CommandEntry[] = rawCmds.map((c, i) => {
     search: [name, code, desc, tag, CMD_CAT_LABEL[cat] ?? "", cat].join(" ").toLowerCase(),
   };
 });
+
+/** 取指令首词作为去重键（忽略大小写与 <参数> 占位符） */
+function cmdKey(code: string): string {
+  return code.trim().split(/\s+/)[0]?.replace(/^cheat$/i, "").toLowerCase() ?? "";
+}
+
+/** 合并联网补充指令，按首词去重，避免与旧数据重复 */
+export const commands: CommandEntry[] = (() => {
+  const seen = new Set(baseCommands.map((c) => cmdKey(c.code)));
+  const merged = [...baseCommands];
+  for (const s of supplementalCommands) {
+    const key = cmdKey(s.code);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(s);
+  }
+  return merged;
+})();
+
+export const supplementalCount = commands.length - baseCommands.length;
 
 export const items: ItemEntry[] = rawItems.map((it, i) => {
   const [cat, name, code, alias] = it;

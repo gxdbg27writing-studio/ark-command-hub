@@ -22,7 +22,7 @@ $$(".mobile-nav a").find((a) => a.innerText.includes("指令")).click();
 await sleep(340);
 check("底部导航跳转指令库", location.hash === "#/commands", location.hash);
 check("手机端指令库无横向溢出", document.documentElement.scrollWidth - window.innerWidth <= 1, document.documentElement.scrollWidth - window.innerWidth);
-check("手机端指令卡片可见", $$(".cmd-card").length === 170, $$(".cmd-card").length);
+check("手机端指令卡片可见", $$(".cmd-card").length === 181, $$(".cmd-card").length);
 
 check("顶栏搜索入口可见", !!$(".search-trigger") && $(".search-trigger").getBoundingClientRect().width > 40);
 $(".search-trigger").click();
@@ -42,6 +42,29 @@ await sleep(340);
 check("手机端物品库正常", $$(".item-card").length === 60, $$(".item-card").length);
 const overflow = document.documentElement.scrollWidth - window.innerWidth;
 check("手机端物品库无横向溢出", overflow <= 1, overflow);
+
+/* v1.1.0 移动端补充检查 */
+check("移动端 9 项底部导航可横向滚动且不撑破页面", $$(".mobile-nav a").length === 9 && nav.scrollWidth >= nav.clientWidth && document.documentElement.scrollWidth - window.innerWidth <= 1, `${$$(".mobile-nav a").length} links, scroll ${nav.scrollWidth}/${nav.clientWidth}`);
+const topVer = $(".top-update .version-btn");
+const topVerLabel = $(".top-update .vb-label");
+check("移动端顶栏版本按钮可见且只显示一次版本号", !!topVer && topVer.offsetParent !== null && !!topVerLabel && getComputedStyle(topVerLabel).display === "none", topVer ? getComputedStyle(topVerLabel).display : "missing");
+check("移动端顶栏搜索入口仍可见且未挤压", $(".search-trigger").getBoundingClientRect().width > 40, $(".search-trigger").getBoundingClientRect().width);
+const footVisible = !!$(".site-foot") && $(".site-foot").getBoundingClientRect().height > 20;
+check("移动端页脚免责声明可见", footVisible && $(".site-foot").innerText.includes("仅供个人学习与参考"));
+
+location.hash = "#/generator";
+await sleep(360);
+check("移动端指令助手无横向溢出", document.documentElement.scrollWidth - window.innerWidth <= 1, document.documentElement.scrollWidth - window.innerWidth);
+check("移动端新手成品为单列且卡片可见", $$(".ready-card").length === 42 && $$(".ready-card").every((c) => c.getBoundingClientRect().width <= window.innerWidth), $$(".ready-card").length);
+
+location.hash = "#/guide";
+await sleep(360);
+check("移动端指南页无横向溢出", document.documentElement.scrollWidth - window.innerWidth <= 1, document.documentElement.scrollWidth - window.innerWidth);
+check("移动端指南内容与表格可读", $(".guide-view").innerText.includes("如何开启单人游戏") && $(".table-wrap").getBoundingClientRect().right <= window.innerWidth + 1);
+
+location.hash = "#/about";
+await sleep(320);
+check("移动端关于页无横向溢出且免责声明可见", document.documentElement.scrollWidth - window.innerWidth <= 1 && $(".about-view").innerText.includes("仅供个人学习与参考"));
 
 const failed = results.filter((r) => !r.ok);
 return { total: results.length, passed: results.length - failed.length, failed };

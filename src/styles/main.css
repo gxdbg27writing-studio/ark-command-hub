@@ -104,9 +104,11 @@ button { font-family: inherit; }
   background: linear-gradient(180deg, rgba(6, 19, 27, 0.94), rgba(4, 10, 15, 0.92));
   backdrop-filter: blur(12px);
   z-index: 20;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 18px; }
-.brand-mark { width: 42px; height: 46px; flex: none; filter: drop-shadow(0 0 10px rgba(63, 224, 255, 0.55)); }
+.brand-mark { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 0 10px rgba(63, 224, 255, 0.45)); border-radius: 10px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .brand-text strong { font-size: 19px; letter-spacing: 2px; font-weight: 800; }
 .brand-text span { font-size: 11px; color: var(--cyan); letter-spacing: 3px; opacity: 0.85; }
@@ -492,23 +494,26 @@ button { font-family: inherit; }
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 60;
-    gap: 2px;
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-    background: rgba(5, 13, 19, 0.94);
+    gap: 4px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: rgba(5, 13, 19, 0.96);
     border-top: 1px solid var(--line);
     backdrop-filter: blur(14px);
     overflow-x: auto;
+    scrollbar-width: none;
   }
+  .mobile-nav::-webkit-scrollbar { display: none; }
   .mobile-nav a {
-    flex: 1 0 56px;
+    flex: 1 0 62px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    padding: 6px 4px;
+    gap: 3px;
+    padding: 6px 6px;
     border-radius: 9px;
     color: var(--dim);
     font-size: 10.5px;
+    white-space: nowrap;
   }
   .mobile-nav a.active { color: var(--cyan); background: rgba(63, 224, 255, 0.1); }
   .toast-host { right: 12px; bottom: 78px; left: 12px; }

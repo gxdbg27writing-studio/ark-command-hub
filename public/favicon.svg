@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3fe0ff"/>
+      <stop offset="0.52" stop-color="#2ee6c5"/>
+      <stop offset="1" stop-color="#1a8fb8"/>
+    </linearGradient>
+    <linearGradient id="crystal" x1="32" y1="12" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6f8ff"/>
+      <stop offset="1" stop-color="#3fe0ff"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3fe0ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#3fe0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#050d14"/>
+  <circle cx="32" cy="32" r="27" fill="url(#core)"/>
+  <path d="M32 4.5 56 18.4v27.2L32 59.5 8 45.6V18.4L32 4.5z" stroke="url(#rim)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 10.2 51.2 21.3v21.4L32 53.8 12.8 42.7V21.3L32 10.2z" stroke="#3fe0ff" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2.4 4.6"/>
+  <path d="M32 15.5 44.8 47h-6.2l-2.7-7.2h-7.8L25.4 47h-6.2L32 15.5zm0 10.4-2.6 8h5.2l-2.6-8z" fill="url(#crystal)"/>
+  <path d="M32 8.2 36.4 14.4 32 20.6 27.6 14.4 32 8.2z" fill="#ffb648"/>
+  <path d="M14.8 35.2a17.6 17.6 0 0 0 4.4 10.2M49.2 35.2a17.6 17.6 0 0 1-4.4 10.2" stroke="#5df2a6" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="14.2" cy="29.2" r="1.8" fill="#5df2a6"/>
+  <circle cx="49.8" cy="29.2" r="1.8" fill="#ffb648"/>
+</svg>

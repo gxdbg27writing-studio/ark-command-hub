@@ -40,6 +40,11 @@ function reset(): void {
       </button>
     </div>
 
+    <div class="hint-bar">
+      <AppIcon name="info" :size="15" />
+      <span>连招里的指令按顺序<strong>逐条执行</strong>：复制全部后会得到多行文本，粘贴到控制台时请逐行回车；带参数的位置按你的服务器 / 存档情况替换。</span>
+    </div>
+
     <div v-if="!list.length" class="empty">
       <AppIcon class="em-icon" name="search" :size="30" />
       <span class="em-title">没有匹配的连招</span>
@@ -48,7 +53,7 @@ function reset(): void {
     </div>
 
     <div v-else class="combo-grid">
-      <article v-for="(cb, idx) in list" :key="cb.id" class="combo-card hud">
+      <article v-for="cb in list" :key="cb.id" class="combo-card hud">
         <header class="cb-head">
           <span class="cb-index">COMBO {{ String(combos.indexOf(cb) + 1).padStart(2, "0") }}</span>
           <span class="cc-spacer" />
@@ -64,7 +69,6 @@ function reset(): void {
             <CopyButton :text="cmd" :entry="comboDraft(cb)" :label="cmd" small compact />
           </li>
         </ol>
-        <div v-if="idx === 0" class="cb-foot-hint"><AppIcon name="info" :size="13" /> 连招里的指令按顺序逐条执行；带参数的位置按你的服务器 / 存档情况替换。</div>
       </article>
     </div>
   </div>
@@ -73,8 +77,12 @@ function reset(): void {
 <style scoped>
 .toolbar { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .toolbar .input-wrap { min-width: 240px; }
-.combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 14px; align-items: start; }
-.combo-card { min-width: 0; padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
+.hint-bar { display: flex; align-items: flex-start; gap: 8px; padding: 9px 13px; margin-bottom: 14px; border-radius: 10px; border: 1px dashed rgba(255, 182, 72, 0.3); background: rgba(255, 182, 72, 0.06); color: var(--muted); font-size: 13px; line-height: 1.6; }
+.hint-bar .icon { color: var(--amber); flex: none; margin-top: 2px; }
+.hint-bar strong { color: var(--amber); font-weight: 600; }
+.combo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 14px; align-items: stretch; }
+.combo-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 14px) / 2); max-width: 100%; }
+.combo-card { min-width: 0; padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 8px; height: 100%; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
 .combo-card:hover { border-color: rgba(255, 182, 72, 0.42); transform: translateY(-2px); box-shadow: 0 16px 36px -24px rgba(255, 182, 72, 0.55); }
 .combo-card::before { border-top-color: var(--amber); border-left-color: var(--amber); opacity: 0.55; }
 .combo-card::after { border-bottom-color: var(--amber); border-right-color: var(--amber); opacity: 0.55; }
@@ -83,13 +91,13 @@ function reset(): void {
 .cb-index { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--amber); background: rgba(255, 182, 72, 0.1); border: 1px solid rgba(255, 182, 72, 0.28); padding: 2px 8px; border-radius: 6px; }
 .cb-title { margin: 0; font-size: 16.5px; letter-spacing: 0.4px; line-height: 1.45; }
 .cb-desc { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-.cb-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cb-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .cb-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cb-num { flex: none; width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--bg); background: var(--amber); font-weight: 700; }
 .cb-line .code { font-size: 12.5px; padding: 4px 9px; }
-.cb-foot-hint { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dim); margin-top: 4px; }
 
 @media (max-width: 640px) {
   .combo-grid { grid-template-columns: minmax(0, 1fr); }
+  .combo-card:last-child:nth-child(odd) { width: 100%; }
 }
 </style>

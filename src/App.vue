@@ -2,16 +2,21 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import AppIcon from "@/components/AppIcon.vue";
+import ArkLogo from "@/components/ArkLogo.vue";
 import BackgroundFx from "@/components/BackgroundFx.vue";
 import CommandPalette from "@/components/CommandPalette.vue";
+import DisclaimerFooter from "@/components/DisclaimerFooter.vue";
 import ManualCopyModal from "@/components/ManualCopyModal.vue";
 import ToastHost from "@/components/ToastHost.vue";
+import UpdateModal from "@/components/UpdateModal.vue";
 import { state, toggleSound } from "@/utils/store";
 import { sfx } from "@/utils/sound";
 import { toast } from "@/utils/toast";
+import { currentVersion } from "@/utils/update";
 
 const route = useRoute();
 const paletteOpen = ref(false);
+const ver = currentVersion();
 
 interface NavItem {
   to: string;
@@ -26,6 +31,8 @@ const NAV: NavItem[] = [
   { to: "/items", label: "物品库", en: "ITEMS", icon: "box" },
   { to: "/creatures", label: "生物库", en: "CREATURES", icon: "paw" },
   { to: "/combos", label: "连招库", en: "COMBOS", icon: "bolt" },
+  { to: "/generator", label: "指令助手", en: "ASSISTANT", icon: "spark" },
+  { to: "/guide", label: "指南", en: "GUIDE", icon: "compass" },
   { to: "/glossary", label: "词典", en: "LEXICON", icon: "book" },
   { to: "/favorites", label: "收藏", en: "FAVORITES", icon: "star" },
 ];
@@ -60,17 +67,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKey));
   <div class="app">
     <aside class="rail" aria-label="主导航">
       <RouterLink to="/" class="brand" aria-label="ARK 指令终端 首页">
-        <svg class="brand-mark" viewBox="0 0 44 48" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#3fe0ff" />
-              <stop offset="1" stop-color="#2ee6c5" />
-            </linearGradient>
-          </defs>
-          <path d="M22 2l18 10.4v21.2L22 44 4 33.6V12.4L22 2z" stroke="url(#brandGrad)" stroke-width="2" fill="rgba(63,224,255,.08)" />
-          <path d="M22 11l10.4 6v12L22 35l-10.4-6V17L22 11z" stroke="url(#brandGrad)" stroke-width="1.2" opacity=".65" />
-          <path d="M15 31l7-14 7 14M17.9 26.4h8.2" stroke="#e6f3fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <ArkLogo class="brand-mark" :size="44" />
         <span class="brand-text">
           <strong>ARK</strong>
           <span>指令终端</span>
@@ -91,7 +88,8 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKey));
 
       <div class="rail-foot">
         <div class="implant-line"><span class="dot-pulse" /><span>IMPLANT LINKED</span></div>
-        <span class="foot-note">v1.0.0 · 离线数据内嵌</span>
+        <UpdateModal />
+        <span class="foot-note">v{{ ver }} · 离线数据内嵌 · 仅供学习参考</span>
       </div>
     </aside>
 
@@ -111,6 +109,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKey));
           <AppIcon name="copy" :size="14" />
           <span>已复制 <b>{{ state.copied }}</b> 次</span>
         </div>
+        <div class="top-update"><UpdateModal /></div>
         <button
           type="button"
           class="icon-btn"
@@ -130,6 +129,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKey));
             <component :is="Component" />
           </Transition>
         </RouterView>
+        <DisclaimerFooter :notice="route.path === '/'" />
       </main>
     </div>
 
@@ -145,3 +145,18 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onGlobalKey));
     <ToastHost />
   </div>
 </template>
+
+<style scoped>
+.top-update { display: none; }
+@media (max-width: 860px) {
+  .top-update { display: block; }
+  .top-update :deep(.version-btn) {
+    display: inline-flex; width: auto; font-size: 0; gap: 5px; padding: 7px 9px;
+  }
+  .top-update :deep(.vb-label) { display: none; }
+  .top-update :deep(.version-btn::after) {
+    content: "v" attr(data-v); font-size: 11px; font-family: var(--mono); color: var(--cyan);
+  }
+  .top-update :deep(.version-btn .vb-dot) { display: inline-block; }
+}
+</style>
