@@ -4,9 +4,13 @@
 
 | 分支 | 定位 | 来源 | 合入方式 | 保护策略 |
 | --- | --- | --- | --- | --- |
-| `main` | 发布分支，只保留可发布版本 | `dev` 经发布 PR 合入 | 管理员合并（squash / rebase） | 规则集保护：禁止直接推送、强制推送、删除；必须 PR + 1 次批准 + 代码所有者批准 |
-| `dev` | 开发集成分支，日常开发汇总 | `main` | 功能 / 修复分支 PR 合入 | 同上 |
+| `main` | 发布分支（主分支），只保留已确认发布的版本 | `dev` 经发布 PR 合入 | 管理员确认发布后合并（Rebase / Squash） | 保护分支：禁止直接推送、强制推送、删除；必须 PR + 1 次批准 + 代码所有者批准 |
+| `dev` | 开发分支，**仓库默认分支** | `main`（初始） | 功能 / 修复分支 PR 默认合入这里 | 保护分支：同上 |
 | `feature/*`、`fix/*`、`docs/*` | 临时工作分支 | `dev` | 完成后向 `dev` 提 PR 并删除 | 不保护 |
+
+**核心规则：所有日常变更（包括管理员的提交）默认先进入 `dev`；只有明确确认发布后，才允许 `dev → main` 合入主分支。**
+
+仓库默认分支已设为 `dev`，所以在 GitHub 新建 Pull Request 时目标分支默认就是 `dev`。
 
 ## 权限约定
 
@@ -15,7 +19,7 @@
 - 受保护分支的规则集（Repository ruleset，ID `30966199`）只允许 **管理员角色** 绕过；非管理员既不能直接推送、强制推送或删除受保护分支，也不能合并 PR。
 - 审核要求：PR 至少 1 人批准、`.github/CODEOWNERS` 指定的代码所有者批准、最新一次推送需重新批准、所有评审对话必须解决；只允许 Squash 或 Rebase 合并，保持线性历史。
 
-## 日常开发流程
+## 日常开发流程（默认合入 dev）
 
 ```powershell
 # 1. 从 dev 拉取工作分支
@@ -26,19 +30,24 @@ git checkout -b feature/xxx
 # 2. 开发并本地全量验收
 npm run verify
 
-# 3. 推送并从 feature/xxx 向 dev 提 PR（可由管理员合并）
+# 3. 推送并从 feature/xxx 向 dev 提 PR（目标分支保持 dev，由管理员合并）
 git add -A
 git commit -m "feat: 说明"
 git push -u origin feature/xxx
 ```
 
-## 发布流程
+管理员自己的文档 / 配置改动同样先提交并推送到 `dev`，不直接改动 `main`。
 
-1. 在 `dev` 上完成验收，确认 `npm run verify` 全部通过。
-2. 由管理员发起 `dev → main` 的发布 PR，批准并合并（Squash 或 Rebase）。
-3. 在 `main` 的发布提交上打版本标签（如 `v1.0.1`），创建 GitHub Release，并上传单文件构建产物 `dist/index.html`。
-4. 发布完成后 `dev` 与 `main` 保持同步（若采用 squash 合并，将 `main` 合并回 `dev` 或重置到同一提交）。
+## 发布流程（确认发布后才进入 main）
+
+1. 在 `dev` 上完成验收：`npm run verify` 全部通过，CHANGELOG 已更新版本号与日期。
+2. 管理员确认「本次发布」：明确版本号（如 `v1.0.1`）与发布范围。
+3. 由管理员发起 `dev → main` 的发布 PR（目标分支选 `main`），批准并合并（Rebase，保持线性历史）。
+4. 在 `main` 的发布提交上打版本标签并创建 GitHub Release，上传单文件构建产物 `dist/index.html`。
+5. 发布完成后把 `dev` 同步到 `main` 的同一提交，保持两个分支内容一致、不分叉。
+
+> 未确认发布前，`main` 保持不变，`dev` 可以持续领先于 `main`。
 
 ## 紧急修复
 
-- 从 `main` 拉取 `fix/hotfix-xxx` 分支修复，验证通过后先 PR 到 `main`（管理员合并），再把 `main` 同步回 `dev`，避免两个分支分叉。
+- 从 `dev` 拉取 `fix/hotfix-xxx` 分支修复，验证通过后先 PR 到 `dev`；如属紧急线上问题，由管理员确认后走 `dev → main` 发布流程合入主分支，避免绕过 `dev` 直接改 `main`。
