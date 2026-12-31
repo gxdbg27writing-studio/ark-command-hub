@@ -37,6 +37,23 @@ npm run verify       # 类型检查 + 单测 + 构建 + UI 验收，一条命令
 
 构建完成后直接双击 `dist\index.html` 即可离线使用，也可以把该单文件发给别人。
 
+## 分支规范
+
+| 分支 | 定位 | 说明 |
+| --- | --- | --- |
+| `main` | 发布分支 | 只保留可发布版本，只能通过 PR 合入，由管理员合并 |
+| `dev` | 开发分支 | 日常功能 / 修复的集成分支，从 `dev` 拉临时分支开发后 PR 回来 |
+| `feature/*` / `fix/*` / `docs/*` | 临时分支 | 完成后向 `dev` 提 PR 并删除 |
+
+`main` 与 `dev` 均已启用仓库规则集保护（ID `30966199`）：
+
+- 禁止直接推送、强制推送和删除分支
+- 必须通过 Pull Request 合入：至少 1 次批准 + 代码所有者（`@gxdbg27writing-studio`）批准、最新推送需重新批准、评审对话需全部解决
+- 只允许 Squash 或 Rebase 合并，保持线性历史
+- 仅仓库管理员角色可绕过规则；**非管理员协作者不得合并**（协作者只授予 Read 权限）
+
+完整流程见 [`docs/BRANCHING.md`](docs/BRANCHING.md)。
+
 ## 目录结构
 
 ```
@@ -78,9 +95,13 @@ ark-command-hub/
 │  ├─ ui_mobile.js            UI 验收：移动端布局与交互
 │  ├─ run_ui.py               依次运行 5 组 UI 验收并汇总
 │  └─ __screenshots__/        各页面截图（gitignore）
+├─ .github/
+│  ├─ CODEOWNERS              代码所有者（管理员评审）
+│  └─ pull_request_template.md PR 验收清单模板
 ├─ docs/
 │  ├─ REQUIREMENTS.md         需求文档
-│  └─ PLAN.md                 实施计划、验收方法与缺陷修复记录
+│  ├─ PLAN.md                 实施计划、验收方法与缺陷修复记录
+│  └─ BRANCHING.md            分支规范与协作 / 发布流程
 ├─ CHANGELOG.md               版本记录
 └─ dist/index.html            构建产物（gitignore，本地可双击使用）
 ```
