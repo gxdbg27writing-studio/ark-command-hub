@@ -8,7 +8,7 @@
 
 - 新增 `dev` 开发分支；`main` 作为发布分支，两者均启用仓库规则集保护（禁止直接推送 / 强制推送 / 删除，必须 PR + 1 次批准 + 代码所有者批准，仅管理员可绕过）。
 - 新增 `.github/CODEOWNERS`、`.github/pull_request_template.md`、`docs/BRANCHING.md`，补充分支规范、发布流程与 PR 验收清单。
-- 仓库合并设置：关闭 Merge Commit，只保留 Squash / Rebase，合并后自动删除源分支。
+- 仓库合并设置：关闭 Merge Commit，只保留 Squash / Rebase；关闭合并后自动删除分支，保留 `dev` 长期分支（临时分支由维护者手动删除）。
 
 ## [1.0.0] - 2026-12-31
 
