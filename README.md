@@ -24,7 +24,7 @@
 环境要求：Node.js ≥ 20（开发时使用 v22.23.2 + npm 10.9.8；本机 pnpm 因 Windows 符号链接权限不可用，请用 npm）。
 
 ```powershell
-cd E:\大表哥工作室\A-程序开发\程序项目\ark-command-hub
+cd E:\DevWorkspace\projects\ark-command-hub
 
 npm install          # 安装依赖
 npm run dev          # 本地开发，默认 http://127.0.0.1:5183
