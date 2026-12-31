@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 仓库与协作
+
+- 新增 `dev` 开发分支；`main` 作为发布分支，两者均启用仓库规则集保护（禁止直接推送 / 强制推送 / 删除，必须 PR + 1 次批准 + 代码所有者批准，仅管理员可绕过）。
+- 新增 `.github/CODEOWNERS`、`.github/pull_request_template.md`、`docs/BRANCHING.md`，补充分支规范、发布流程与 PR 验收清单。
+- 仓库合并设置：关闭 Merge Commit，只保留 Squash / Rebase，合并后自动删除源分支。
+
 ## [1.0.0] - 2026-12-31
 
 首个正式可用版本。将单文件 HTML《ARK方舟进化指令大全》升级为可维护的纯前端项目（Vue 3 + TypeScript + Vite），重做界面交互并完成全量测试。
