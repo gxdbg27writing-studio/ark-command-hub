@@ -22,6 +22,8 @@ CASES = [
     ("桌面 · 物品库 / 生物库", "tests/ui_b_items.js", ["--only", "desktop", "--desktop", "1440x900"]),
     ("桌面 · 连招库 / 词典 / 收藏夹 / 持久化", "tests/ui_c_combos_fav.js", ["--only", "desktop", "--desktop", "1440x900"]),
     ("桌面 · 剪贴板失败时的手动复制兜底", "tests/ui_d_manual_copy.js", ["--only", "desktop", "--desktop", "1440x900"]),
+    ("桌面 · v1.1.0 新功能（Logo/免责/指令助手/指南/更新）", "tests/ui_e_features.js", ["--only", "desktop", "--desktop", "1440x900"]),
+    ("桌面 · 布局审计（等高/间距/奇数尾项居中/对齐）", "tests/ui_layout.js", ["--only", "desktop", "--desktop", "1440x900"]),
     ("移动端 · 布局 / 导航 / 命令面板 / 物品库", "tests/ui_mobile.js", ["--only", "mobile", "--mobile", "390x844"]),
 ]
 

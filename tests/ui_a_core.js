@@ -27,10 +27,10 @@ Object.defineProperty(navigator, "clipboard", {
 await sleep(1000);
 
 /* 首页 */
-check("首页统计数字完成计数", JSON.stringify($$(".stat-card .st-num").map((e) => e.textContent.trim())) === JSON.stringify(["170", "2213", "207", "16"]), $$(".stat-card .st-num").map((e) => e.textContent.trim()));
-check("首页 6 个快速入口", $$(".module").length === 6, $$(".module").length);
+check("首页统计数字完成计数", JSON.stringify($$(".stat-card .st-num").map((e) => e.textContent.trim())) === JSON.stringify(["181", "2213", "207", "16"]), $$(".stat-card .st-num").map((e) => e.textContent.trim()));
+check("首页 6 个快速入口", $$(".module").length === 8, $$(".module").length);
 check("首页 12 条 FAQ", $$(".faq-item").length === 12, $$(".faq-item").length);
-check("侧栏 7 个导航项", $$(".nav-item").length === 7, $$(".nav-item").length);
+check("侧栏 7 个导航项", $$(".nav-item").length === 9, $$(".nav-item").length);
 $(".faq-q").click();
 await sleep(120);
 check("FAQ 展开显示答案", $(".faq-a")?.offsetParent !== null && txt(".faq-a").includes("Tab"), txt(".faq-a").slice(0, 30));
@@ -63,21 +63,21 @@ check("最近复制出现在首页", txt(".recent-list").includes("无敌模式"
 $$(".nav-item").find((a) => a.innerText.includes("指令库")).click();
 await sleep(320);
 check("路由切到指令库", location.hash === "#/commands", location.hash);
-check("指令库 170 张卡片", $$(".cmd-card").length === 170, $$(".cmd-card").length);
+check("指令库 181 张卡片", $$(".cmd-card").length === 181, $$(".cmd-card").length);
 const cmdInput = $(".commands .toolbar .input");
 setInput(cmdInput, "无敌");
 await sleep(180);
-check("搜索「无敌」结果相关", $$(".cmd-card").length > 0 && $$(".cmd-card").length < 170 && $$(".cmd-card").every((c) => c.innerText.includes("无敌")), $$(".cmd-card").length);
+check("搜索「无敌」结果相关", $$(".cmd-card").length > 0 && $$(".cmd-card").length < 181 && $$(".cmd-card").every((c) => c.innerText.includes("无敌")), $$(".cmd-card").length);
 $(".commands .input-clear").click();
 await sleep(120);
-check("清空搜索恢复 170", $$(".cmd-card").length === 170, $$(".cmd-card").length);
+check("清空搜索恢复 181", $$(".cmd-card").length === 181, $$(".cmd-card").length);
 $$(".cat-chips .chip").find((b) => b.innerText.includes("玩家状态")).click();
 await sleep(180);
-check("分类筛选 玩家状态 = 23", $$(".cmd-card").length === 23, $$(".cmd-card").length);
+check("分类筛选 玩家状态 = 26", $$(".cmd-card").length === 26, $$(".cmd-card").length);
 check("筛选条件栏出现", txt(".result-cond").includes("玩家状态"));
 $(".commands .link-btn").click();
 await sleep(150);
-check("重置筛选恢复 170", $$(".cmd-card").length === 170);
+check("重置筛选恢复 181", $$(".cmd-card").length === 181);
 setInput(cmdInput, "泰克 剑");
 await sleep(180);
 const tekCards = $$(".cmd-card");
@@ -99,7 +99,7 @@ check("指令卡复制按钮变已复制", firstCard.querySelector(".copy-btn").
 const allCodes = $$(".cmd-card .code").map((e) => e.innerText.trim());
 check(
   "全部指令卡前缀正确且不重复",
-  allCodes.length === 170 && allCodes.every((c) => (c.startsWith("cheat ") || c.startsWith("enablecheats ")) && !/cheat\s+cheat/i.test(c)),
+  allCodes.length === 181 && allCodes.every((c) => (c.startsWith("cheat ") || c.startsWith("enablecheats ")) && !/cheat\s+cheat/i.test(c)),
   allCodes.filter((c) => !(c.startsWith("cheat ") || c.startsWith("enablecheats ")) || /cheat\s+cheat/i.test(c)).slice(0, 3),
 );
 check("指令卡复制写入内容带 cheat 前缀", copiedLog.some((t) => t.startsWith("cheat ") && t.length > 6), JSON.stringify(copiedLog.slice(-2)));
@@ -117,7 +117,7 @@ await sleep(120);
 /* 深链接 + 兜底路由 */
 location.hash = "#/commands?cat=dino";
 await sleep(320);
-check("深链接 ?cat=dino 生效 45 条", $$(".cmd-card").length === 45, $$(".cmd-card").length);
+check("深链接 ?cat=dino 生效 48 条", $$(".cmd-card").length === 48, $$(".cmd-card").length);
 location.hash = "#/not-exist";
 await sleep(320);
 check("未知路由重定向首页", !!$(".hero") && location.hash === "#/", location.hash);

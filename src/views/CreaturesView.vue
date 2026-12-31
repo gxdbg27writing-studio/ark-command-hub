@@ -92,6 +92,9 @@ function reset(): void {
           </div>
         </div>
         <p v-if="d.kind === 'summon'" class="dc-note">精英生物无法直接 GMSummon 驯服，用 Summon 召唤后按常规方式处理。</p>
+        <RouterLink class="dc-tune" :to="{ path: '/generator', query: { tab: 'spawn', cid: d.id } }">
+          <AppIcon name="terminal" :size="13" /> 调等级 / 生成方式
+        </RouterLink>
       </article>
     </div>
   </div>
@@ -110,8 +113,9 @@ function reset(): void {
 .link-btn { border: none; background: transparent; color: var(--amber); cursor: pointer; font: inherit; padding: 0; }
 .link-btn:hover { text-decoration: underline; }
 
-.dino-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; }
-.dino-card { min-width: 0; padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
+.dino-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; align-items: stretch; }
+.dino-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 14px) / 2); max-width: 100%; }
+.dino-card { min-width: 0; padding: 14px 15px 15px; display: flex; flex-direction: column; gap: 8px; height: 100%; transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s; }
 .dino-card:hover { border-color: rgba(255, 107, 157, 0.42); transform: translateY(-2px); box-shadow: 0 16px 36px -24px rgba(255, 107, 157, 0.6); }
 .dino-card::before { border-top-color: #ff6b9d; border-left-color: #ff6b9d; opacity: 0.5; }
 .dino-card::after { border-bottom-color: #ff6b9d; border-right-color: #ff6b9d; opacity: 0.5; }
@@ -127,8 +131,11 @@ function reset(): void {
 .cr-label { flex: none; width: 44px; font-size: 11.5px; color: var(--muted); text-align: right; }
 .cr-row .code { font-size: 12px; padding: 4px 8px; }
 .dc-note { margin: 0; font-size: 12px; color: var(--dim); overflow-wrap: anywhere; }
+.dc-tune { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--cyan); align-self: flex-start; }
+.dc-tune:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
   .dino-grid { grid-template-columns: minmax(0, 1fr); }
+  .dino-card:last-child:nth-child(odd) { width: 100%; }
 }
 </style>

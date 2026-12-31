@@ -16,10 +16,12 @@ const statCards = [
 ];
 
 const modules = [
-  { to: "/commands", icon: "command", title: "指令库", en: "COMMAND DECK", desc: "按大类筛选 170 条指令，支持中文 / 代码搜索", tint: "#3fe0ff" },
-  { to: "/items", icon: "box", title: "物品库", en: "ITEM CODEX", desc: "2213 件物品全配中文名，点一下复制 gfi 指令", tint: "#ff8a5c" },
-  { to: "/creatures", icon: "paw", title: "生物库", en: "CREATURE DEX", desc: "207 种生物，一键召唤 150 级已驯服个体", tint: "#ff6b9d" },
-  { to: "/combos", icon: "bolt", title: "连招库", en: "COMBO LAB", desc: "16 套常用组合，开飞行、满资源、拆家一步到位", tint: "#ffb648" },
+  { to: "/generator?tab=ready", icon: "spark", title: "新手成品指令", en: "READY COMMANDS", desc: "零基础也能用：完整命令 + 逐段解释 + 操作步骤", tint: "#ffb648" },
+  { to: "/guide", icon: "compass", title: "指南", en: "SURVIVAL GUIDE", desc: "怎么开单人游戏、调主机倍率、分辨率与画质优化", tint: "#5df2a6" },
+  { to: "/commands", icon: "command", title: "指令库", en: "COMMAND DECK", desc: `按大类筛选 ${stats.commands} 条指令，支持中文 / 代码搜索`, tint: "#3fe0ff" },
+  { to: "/combos", icon: "bolt", title: "连招库", en: "COMBO LAB", desc: `${stats.combos} 套常用组合，开飞行、满资源、拆家一步到位`, tint: "#ffb648" },
+  { to: "/items", icon: "box", title: "物品库", en: "ITEM CODEX", desc: `${stats.items} 件物品全配中文名，点一下复制 gfi 指令`, tint: "#ff8a5c" },
+  { to: "/creatures", icon: "paw", title: "生物库", en: "CREATURE DEX", desc: `${stats.creatures} 种生物，一键召唤 150 级已驯服个体`, tint: "#ff6b9d" },
   { to: "/glossary", icon: "book", title: "参数词典", en: "LEXICON", desc: "英文参数、开关词、属性名逐条对照", tint: "#b287ff" },
   { to: "/favorites", icon: "star", title: "我的收藏", en: "LOADOUT", desc: state.favorites.length ? `已收藏 ${state.favorites.length} 条，随时取用` : "收藏常用指令，集中管理", tint: "#5df2a6" },
 ];
@@ -66,13 +68,13 @@ function onClearRecent(): void {
         <div class="eyebrow">SPECIMEN IMPLANT // 植入体已接入</div>
         <h1>方舟指令<span>终端</span></h1>
         <p class="tagline">
-          《ARK 方舟：生存进化》作弊指令速查台：<b>170</b> 条控制台指令、<b>2213</b> 件物品、<b>207</b> 种生物，全中文释义，
-          <b>点一下复制</b>直接粘贴进游戏控制台。
+          《ARK 方舟：生存进化》作弊指令速查台：<b>{{ stats.commands }}</b> 条控制台指令、<b>{{ stats.items }}</b> 件物品、<b>{{ stats.creatures }}</b> 种生物，全中文释义，
+          <b>点一下复制</b>直接粘贴进游戏控制台；不会写指令也能用「新手成品」直接抄。
         </p>
         <div class="hero-actions">
           <RouterLink to="/commands" class="btn btn-primary"><AppIcon name="command" :size="16" /> 进入指令库 <AppIcon name="arrowRight" :size="15" /></RouterLink>
-          <RouterLink to="/combos" class="btn btn-amber"><AppIcon name="bolt" :size="16" /> 常用连招</RouterLink>
-          <RouterLink to="/items" class="btn btn-ghost"><AppIcon name="box" :size="16" /> 刷物品</RouterLink>
+          <RouterLink to="/generator?tab=ready" class="btn btn-amber"><AppIcon name="spark" :size="16" /> 新手成品指令</RouterLink>
+          <RouterLink to="/guide" class="btn btn-ghost"><AppIcon name="compass" :size="16" /> 新手与性能指南</RouterLink>
         </div>
         <div class="hero-tags">
           <span class="badge"><AppIcon name="shield" :size="12" /> 支持 ASE / ASA</span>
@@ -132,7 +134,7 @@ function onClearRecent(): void {
     <!-- ===== 快速出击 ===== -->
     <div class="sec-head">
       <h2>快速出击</h2>
-      <span class="sub">六个入口，直达你要的功能</span>
+      <span class="sub">八个入口，直达你要的功能</span>
     </div>
     <section class="module-grid">
       <RouterLink v-for="m in modules" :key="m.to" :to="m.to" class="module hud" :style="{ '--tint': m.tint }">
@@ -229,7 +231,7 @@ function onClearRecent(): void {
     </section>
 
     <p class="dash-foot">
-      数据整理自 ARK 官方控制台指令与社区 Wiki · 物品分类共 {{ itemCatList.length }} 类 · 指令需在游戏内控制台输入（PC 单机按 Tab 或 ~）· 本工具纯前端离线运行
+      数据整理自 ARK Wiki 与官方控制台指令 · 物品分类共 {{ itemCatList.length }} 类 · 指令需在游戏内控制台输入（PC 单机按 Tab 或 ~）· 本工具纯前端离线运行，免费公开仅供个人学习与参考
     </p>
   </div>
 </template>
@@ -268,8 +270,8 @@ function onClearRecent(): void {
 .hero-vlabel { position: absolute; bottom: 8px; right: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; color: var(--cyan); opacity: 0.7; }
 
 /* 快速出击 */
-.module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.module { display: flex; align-items: center; gap: 14px; padding: 16px 18px; color: var(--text); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; overflow: hidden; }
+.module-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.module { display: flex; align-items: center; gap: 14px; padding: 16px 18px; color: var(--text); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; overflow: hidden; min-height: 92px; height: 100%; }
 .module::after { border-bottom-color: var(--tint); border-right-color: var(--tint); opacity: 0.45; }
 .module::before { border-top-color: var(--tint); border-left-color: var(--tint); opacity: 0.45; }
 .module:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--tint) 45%, transparent); box-shadow: 0 22px 46px -22px color-mix(in srgb, var(--tint) 65%, transparent); }
@@ -325,8 +327,10 @@ function onClearRecent(): void {
 
 .dash-foot { margin: 30px 0 0; text-align: center; color: var(--dim); font-size: 12px; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1080px) {
   .cat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {

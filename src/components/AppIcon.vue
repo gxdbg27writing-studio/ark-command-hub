@@ -119,6 +119,17 @@ withDefaults(defineProps<{ name: string; size?: number | string }>(), { size: 18
       <polyline points="4 7 20 7" />
       <path d="M9 7V4h6v3M6 7l1 13h10l1-13" />
     </template>
+    <template v-else-if="name === 'compass'">
+      <circle cx="12" cy="12" r="9" />
+      <polygon points="15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6 15.8 8.2" />
+    </template>
+    <template v-else-if="name === 'wrench'">
+      <path d="M14.5 6.2a3.8 3.8 0 0 0 4.9 4.9l-8.6 8.6a2.2 2.2 0 0 1-3.1-3.1l8.6-8.6a3.8 3.8 0 0 1-1.8-1.8z" />
+      <circle cx="17.5" cy="6.5" r="2.5" />
+    </template>
+    <template v-else-if="name === 'play'">
+      <polygon points="7 4.5 19 12 7 19.5 7 4.5" />
+    </template>
     <template v-else>
       <circle cx="12" cy="12" r="9" />
       <line x1="12" y1="11" x2="12" y2="17" />
